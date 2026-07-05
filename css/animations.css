@@ -1,0 +1,150 @@
+/* css/animations.css */
+
+@keyframes gridMove {
+  from { background-position: 0 0, 0 0, 0 0; }
+  to { background-position: 40px 40px, -40px 40px, 0 0; }
+}
+
+@keyframes pulseGlow {
+  from { opacity: 0.6; } 
+  to { opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); } 
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes correctPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(10px); }
+  60% { transform: translateX(-8px); }
+  80% { transform: translateX(8px); }
+}
+
+@keyframes shakeScreen {
+  0%, 100% { transform: translate(0,0); }
+  20% { transform: translate(-8px,4px); }
+  40% { transform: translate(8px,-4px); }
+  60% { transform: translate(-6px,2px); }
+  80% { transform: translate(6px,-2px); }
+}
+
+@keyframes flashRed {
+  0%, 100% { background-color: transparent; }
+  50% { background-color: rgba(255,51,85,0.25); }
+}
+
+@keyframes timerPulse {
+  50% { opacity: 0.5; }
+}
+
+@keyframes bossFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes bossHit {
+  0%, 100% { transform: translate(0,0) rotate(0); }
+  20% { transform: translate(-15px,-5px) rotate(-5deg); }
+  40% { transform: translate(15px,5px) rotate(5deg); }
+  60% { transform: translate(-10px,3px) rotate(-3deg); }
+  80% { transform: translate(10px,-3px) rotate(3deg); }
+}
+
+.float-text {
+  position: fixed;
+  font-weight: 800;
+  font-size: 28px;
+  pointer-events: none;
+  z-index: 100;
+  animation: floatUp 1.2s ease-out forwards;
+  text-shadow: 0 0 10px currentColor, 0 2px 4px rgba(0,0,0,0.8);
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(0.5); opacity: 0; }
+  20% { transform: translateY(-20px) scale(1.2); opacity: 1; }
+  100% { transform: translateY(-100px) scale(1); opacity: 0; }
+}
+
+@keyframes chestIdle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.chest.opening { animation: chestOpen 1.2s ease forwards; }
+
+@keyframes chestOpen {
+  0% { transform: scale(1) rotate(0); }
+  20% { transform: scale(1.2) rotate(-5deg); }
+  40% { transform: scale(1.3) rotate(5deg); }
+  60% { transform: scale(1.4) rotate(-3deg); }
+  80% { transform: scale(1.5) rotate(3deg); }
+  100% { transform: scale(1.8) rotate(0); opacity: 0; }
+}
+
+.burst.active { animation: burst 1s ease-out forwards; }
+
+@keyframes burst {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+@keyframes buffGlow {
+  0%, 100% { box-shadow: 0 0 5px var(--neon-yellow); }
+  50% { box-shadow: 0 0 15px var(--neon-yellow); }
+}
+
+.particle {
+  position: fixed;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 90;
+}
+
+@keyframes titleShine {
+  from { background-position: 0% 0%; }
+  to { background-position: 300% 0%; }
+}
+
+.boss-intro {
+  position: fixed; inset: 0; z-index: 200;
+  background: radial-gradient(circle, rgba(255,43,214,0.3), rgba(0,0,0,0.95));
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  animation: bossIntroFade 3s ease forwards;
+}
+
+@keyframes bossIntroFade {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; pointer-events: none; }
+}
+
+.boss-intro h1 {
+  font-family: var(--font-pixel);
+  font-size: 48px;
+  color: var(--neon-pink);
+  text-shadow: 0 0 20px var(--neon-pink), 0 0 40px var(--neon-pink);
+  animation: bossTextPulse 0.5s ease infinite alternate;
+}
+
+.boss-intro-avatar img {
+  width: 200px;
+  height: 200px;
+  filter: drop-shadow(0 0 20px var(--neon-pink));
+}
+
+@keyframes bossTextPulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}

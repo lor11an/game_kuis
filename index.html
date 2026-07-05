@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KUIS TEKNOLOGI RPG</title>
+
+  <!-- External Fonts -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/poppins@latest/latin-400-normal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/poppins@latest/latin-600-normal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/poppins@latest/latin-700-normal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/poppins@latest/latin-800-normal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/press-start-2p@latest/latin-400-normal.css">
+
+  <!-- Local CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+  <div class="grid-bg"></div>
+
+  <div id="app" class="min-h-screen">
+
+    <!-- MENU SCREEN -->
+    <section id="screen-menu" class="screen active">
+      <div class="min-h-screen flex flex-col items-center justify-center px-6 py-10">
+        <div class="text-center mb-10">
+          <div class="text-6xl md:text-8xl font-extrabold mb-4 title-glow">KUIS TEKNOLOGI</div>
+          <div class="text-lg md:text-xl text-cyan-300 neon-text">⚔️ KUIZ EDISI RPG ⚔️</div>
+          <div class="mt-4 text-sm text-gray-550">Kalahkan Para Boss dan Upgrade Ilmumu</div>
+        </div>
+
+        <div class="flex flex-col gap-6 w-full max-w-4xl mx-auto" style="max-width: 300px;">
+          <button class="btn-neon" onclick="UI.showScreen('screen-map')">
+            <alt="Play"> Mulai Permainan
+          </button>
+          <button class="btn-neon purple" onclick="UI.showScreen('screen-howto')">
+            <alt="How to play"> Bagaimana Cara Bermain
+          </button>
+          <button class="btn-neon pink" onclick="StorageManager.resetProgress() && UI.renderMap()">
+            <alt="Reset"> Hapus Progress
+          </button>
+        </div>
+
+        <!--<div class="mt-12 text-gray-650 text-2xs text-center">
+          <p>Game KUIS TEKNOLOGI</p>
+          <p>BY</p>
+          <p>ALAMSYAH PUTRA (20123004)</p>
+          <p>DANU RESKY P (20123005)</p>
+          <p>RESTU WAHYUNING UTAMI(20123013)</p>
+        </div> -->
+      </div>
+    </section>
+
+    <!-- HOW TO PLAY SCREEN -->
+    <section id="screen-howto" class="screen">
+      <div class="min-h-screen flex flex-col items-center justify-center px-6 py-10">
+        <div class="max-w-4xl w-full">
+          <button class="btn-neon mb-6" onclick="UI.showScreen('screen-menu')">
+            <alt="Back"> Kembali
+          </button>
+          <h2 class="text-4xl font-bold mb-6 title-glow">Cara Bermain</h2>
+          <div class="space-y-4 flex flex-col gap-6">
+            <div class="neon-border rounded-xl p-5 bg-black-40">
+              <div class="text-cyan-300 font-bold mb-2 flex items-center">
+                <img src="assets/images/icons/map.png" class="mini-boss-icon mr-2" alt="Map"> Peta Level
+              </div>
+              <p class="text-gray-300 text-sm">Pilih Level dari peta. Selesaikan untuk membuka Level berikutnya.</p>
+            </div>
+            <div class="neon-border-pink rounded-xl p-5 bg-black-40">
+              <div class="text-pink-300 font-bold mb-2 flex items-center">
+                <img src="assets/images/icons/heart.png" class="mini-boss-icon mr-2" alt="Heart"> Nyawa
+              </div>
+              <p class="text-gray-300 text-sm">Anda mulai dengan 3 nyawa. Jawab salah dan kehilangan satu nyawa.
+                Mencapai 0
+                dan itu
+                TAMAT.</p>
+            </div>
+            <div class="neon-border rounded-xl p-5 bg-black-40">
+              <div class="text-purple-300 font-bold mb-2 flex items-center">
+                <img src="assets/images/boss/boss1.png" class="mini-boss-icon mr-2" alt="Boss"> Pertarungan Boss
+              </div>
+              <p class="text-gray-300 text-sm">Setiap level berakhir dengan Boss. Bertahan 3 pertanyaan intens untuk
+                menang!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAP SCREEN -->
+    <section id="screen-map" class="screen">
+      <div class="min-h-screen px-6 py-10 flex flex-col items-center">
+        <div class="max-w-6xl w-full mx-auto">
+          <div class="flex items-center justify-between mb-8 flex-col md:flex-row gap-4">
+            <button class="btn-neon" onclick="UI.showScreen('screen-menu'); AudioManager.playBGM('menu');">
+              <alt="Back"> Menu
+            </button>
+            <h2 class="text-3xl md:text-4xl font-bold title-glow">⚔️ PETA PETUALANGAN ⚔️</h2>
+            <div class="text-sm text-gray-400">
+              Total Score: <span id="total-score-display" class="text-cyan-300 font-bold">0</span>
+            </div>
+          </div>
+          <div id="level-grid" class="grid gap-6">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="screen-game" class="screen">
+      <div class="min-h-screen px-4 py-4 flex flex-col items-center">
+        <div class="max-w-4xl mx-auto w-full">
+          <div class="flex items-center justify-between mb-3 flex-wrap gap-3">
+            <button class="btn-neon text-sm py-2 px-4" onclick="exitToMap()">
+              <alt="Back"> Mundur
+            </button>
+            <div class="text-sm">
+              <span class="text-gray-400">Level</span>
+              <span id="hud-level" class="font-bold text-cyan-300 ml-1">1</span>
+            </div>
+            <div class="text-sm">
+              <span class="text-gray-400">Score</span>
+              <span id="hud-score" class="font-bold text-yellow-300 ml-1">0</span>
+            </div>
+            <div id="hud-lives" class="flex gap-1 text-xl"></div>
+            <div id="hud-buff" class="text-sm"></div>
+          </div>
+          <div class="progress-track mb-4">
+            <div id="progress-fill" class="progress-fill" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div id="arena" class="flex-1 flex flex-col items-center justify-center max-w-4xl mx-auto w-full">
+
+          <!-- Standard View -->
+          <div id="view-standard" class="w-full">
+            <div class="flex items-center justify-between mb-6">
+              <div class="text-sm text-gray-400">
+                Pertanyaan <span id="q-current">1</span> / <span id="q-total">10</span>
+              </div>
+              <div class="timer-ring" id="timer-ring">
+                <svg width="80" height="80">
+                  <circle class="bg" cx="40" cy="40" r="35"></circle>
+                  <circle class="fg" id="timer-circle" cx="40" cy="40" r="35" stroke-dasharray="220"
+                    stroke-dashoffset="0"></circle>
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center font-bold text-2xl" id="timer-text">20
+                </div>
+              </div>
+            </div>
+            <div class="question-box neon-border bg-black-40">
+              <div id="question-text" class="text-lg md:text-2xl font-semibold leading-relaxed"></div>
+            </div>
+            <div id="answers-grid" class="grid gap-3"></div>
+          </div>
+
+          <!-- Boss View -->
+          <div id="view-boss" class="w-full hidden">
+            <div class="text-center mb-4">
+              <div class="status-badge ready mb-3"
+                style="font-size: 1rem; border-color: var(--neon-pink); color: var(--neon-pink); background: rgba(255,43,214,0.2);">
+                ⚠️ PERTARUNGAN BOSS ⚠️
+              </div>
+              <div class="text-sm text-gray-400 mb-2">
+                Phase <span id="boss-phase">1</span> / 3
+              </div>
+            </div>
+            <div class="flex justify-center mb-4">
+              <div class="boss-avatar" id="boss-avatar">
+                <img id="boss-avatar-img" src="" alt="Boss Avatar">
+              </div>
+            </div>
+            <div class="flex items-center justify-center mb-6 w-full">
+              <div id="boss-hp-bar" class="flex w-full max-w-md bg-black-40 rounded-xl p-2 border border-pink-500"
+                style="border: 1px solid rgba(255,43,214,0.5);">
+                <div class="boss-hp-segment" data-seg="0"></div>
+                <div class="boss-hp-segment" data-seg="1"></div>
+                <div class="boss-hp-segment" data-seg="2"></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="text-sm text-gray-400">
+                Pertanyaan Boss <span id="bq-current">1</span> / 3
+              </div>
+              <div class="timer-ring" id="timer-ring-boss">
+                <svg width="80" height="80">
+                  <circle class="bg" cx="40" cy="40" r="35"></circle>
+                  <circle class="fg" id="timer-circle-boss" cx="40" cy="40" r="35" stroke-dasharray="220"
+                    stroke-dashoffset="0"></circle>
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center font-bold text-2xl" id="timer-text-boss">
+                  25</div>
+              </div>
+            </div>
+            <div class="question-box neon-border-pink bg-black-40">
+              <div id="boss-question-text" class="text-lg md:text-2xl font-semibold leading-relaxed"></div>
+            </div>
+            <div id="boss-answers-grid" class="grid gap-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME OVER SCREEN -->
+    <section id="screen-gameover" class="screen">
+      <div class="min-h-screen flex flex-col items-center justify-center px-6 py-10">
+        <div class="text-center">
+          <div class="text-7xl md:text-9xl font-extrabold mb-4 text-red-500 neon-text pixel-font"
+            style="text-shadow:0 0 20px #ff3355, 0 0 40px #ff3355;">
+            GAME<br>OVER
+          </div>
+          <div class="text-xl text-gray-300 mb-2">SISTEM BERMASALAH TERDETEKSI!</div>
+          <div class="text-2xl text-yellow-300 mb-8">
+            Skor Akhir: <span id="go-score" class="font-bold">0</span>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-6 justify-center">
+            <button class="btn-neon pink" onclick="retryLevel()">
+              <img src="assets/images/icons/reset.png" alt="Retry"> Coba Lagi
+            </button>
+            <button class="btn-neon"
+              onclick="UI.showScreen('screen-map'); UI.renderMap(); AudioManager.playBGM('menu');">
+              <img src="assets/images/icons/map.png" alt="Map"> Kembali ke Peta
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VICTORY SCREEN -->
+    <section id="screen-victory" class="screen">
+      <div class="min-h-screen flex flex-col items-center justify-center px-6 py-10">
+        <div class="text-center">
+          <div class="text-5xl md:text-7xl font-extrabold mb-2 title-glow">LEVEL SUKSES!</div>
+          <div class="text-xl text-green-300 mb-6 neon-text">Luar Biasa!</div>
+          <div class="text-2xl text-yellow-300 mb-8">
+            Skor: <span id="v-score" class="font-bold">0</span>
+          </div>
+
+          <div id="gacha-area" class="chest-container">
+            <div class="burst" id="gacha-burst"></div>
+            <img src="assets/images/chest/chest_closed.png" class="chest" id="gacha-chest" onclick="UI.openChest()"
+              alt="Loot Chest">
+          </div>
+          <div class="text-sm text-gray-400 mb-4" id="chest-hint">👆 Buka Loot!</div>
+
+          <div id="gacha-result" class="hidden mb-6">
+            <div class="neon-border rounded-2xl p-6 bg-black-40 inline-block text-center">
+              <div class="text-sm text-gray-400 mb-2">BUFF DIDAPATKAN</div>
+              <div id="buff-icon" class="text-6xl mb-2 flex justify-center"></div>
+              <div id="buff-name" class="text-2xl font-bold text-yellow-300 mb-1"></div>
+              <div id="buff-desc" class="text-sm text-gray-300"></div>
+            </div>
+          </div>
+
+          <button id="btn-continue" class="btn-neon green hidden" onclick="continueAfterVictory()">
+            Lanjut <img src="assets/images/icons/forward.png" alt="Forward" style="margin-left: 8px; margin-right: 0;">
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Scripts (Must be in this order) -->
+  <script src="js/helpers.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/boss.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

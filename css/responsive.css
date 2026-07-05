@@ -1,0 +1,93 @@
+@media (max-width: 767.98px) {
+  .text-8xl {
+    font-size: 3.5rem;
+  }
+
+  .text-6xl {
+    font-size: 2.5rem;
+  }
+
+  .text-4xl {
+    font-size: 2rem;
+  }
+
+  .level-card {
+    padding: 16px;
+  }
+
+  .btn-neon {
+    padding: 10px 20px;
+    font-size: 0.875rem;
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timer-ring {
+    width: 60px;
+    height: 60px;
+  }
+
+  .timer-ring svg {
+    width: 60px;
+    height: 60px;
+  }
+
+  .timer-ring circle {
+    cx: 30;
+    cy: 30;
+    r: 26;
+  }
+
+  .boss-avatar {
+    width: 150px;
+    height: 150px;
+  }
+
+  .boss-avatar img {
+    width: 120px;
+    height: 120px;
+  }
+
+  .question-box {
+    padding: 1rem 1.5rem;
+  }
+
+  .answer-btn {
+    padding: 12px 16px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  #answers-grid,
+  #boss-answers-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1536px) {
+  .max-w-4xl {
+    max-width: 72rem;
+  }
+
+  .max-w-6xl {
+    max-width: 96rem;
+  }
+
+  .text-8xl {
+    font-size: 7rem;
+  }
+}
